@@ -1,0 +1,73 @@
+Building configuration...
+
+Current configuration : 1502 bytes
+!
+! Last configuration change at 09:40:02 CST Tue Dec 1 2026 by admin
+!
+version 16.3
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+hostname SWC
+!
+ip routing
+ip domain name uady.mx
+!
+username admin privilege 15 secret 9 $9$EJEMPLO$NoEsUnaClaveReal
+!
+vlan 10
+ name SERVIDORES
+!
+interface Loopback0
+ ip address 3.3.3.3 255.255.255.255
+!
+interface Port-channel1
+ switchport access vlan 10
+ switchport mode access
+!
+interface GigabitEthernet1/0/1
+ description Hacia PERIFERICO
+ no switchport
+ ip address 10.59.20.2 255.255.255.252
+ speed 100
+!
+interface GigabitEthernet1/0/2
+ description Hacia UADY-CENTRO
+ no switchport
+ ip address 10.189.10.2 255.255.255.252
+ speed 100
+!
+interface GigabitEthernet1/0/3
+ description Servidor XCP-ng (LACP)
+ switchport access vlan 10
+ channel-group 1 mode active
+!
+interface GigabitEthernet1/0/4
+ description Servidor XCP-ng (LACP)
+ switchport access vlan 10
+ channel-group 1 mode active
+!
+interface Vlan1
+ description Administracion
+ ip address 10.20.1.1 255.255.255.0
+!
+interface Vlan10
+ description Servidores de monitoreo y BD
+ ip address 10.20.23.1 255.255.255.0
+!
+router ospf 1
+ router-id 3.3.3.3
+ auto-cost reference-bandwidth 10000
+ network 3.3.3.3 0.0.0.0 area 0
+ network 10.20.1.0 0.0.0.255 area 0
+ network 10.20.23.0 0.0.0.255 area 0
+ network 10.59.20.0 0.0.0.3 area 0
+ network 10.189.10.0 0.0.0.3 area 0
+!
+logging host 10.20.23.6
+!
+line vty 0 4
+ login local
+ transport input ssh
+!
+end

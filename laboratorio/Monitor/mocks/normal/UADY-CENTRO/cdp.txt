@@ -1,0 +1,49 @@
+-------------------------
+Device ID: PERIFERICO
+Entry address(es): 
+  IP address: 10.10.12.1
+Platform: Cisco ISR4451-X/K9,  Capabilities: Router Switch IGMP 
+Interface: TenGigabitEthernet0/1/0,  Port ID (outgoing port): TenGigabitEthernet0/1/0
+Holdtime : 160 sec
+
+Version :
+Cisco IOS Software [Fuji], ISR Software (X86_64_LINUX_IOSD-UNIVERSALK9-M), Version 16.9.4, RELEASE SOFTWARE (fc2)
+
+advertisement version: 2
+Duplex: full
+Management address(es): 
+  IP address: 10.10.12.1
+
+-------------------------
+Device ID: PERIFERICO
+Entry address(es): 
+  IP address: 192.158.60.1
+Platform: Cisco ISR4451-X/K9,  Capabilities: Router Switch IGMP 
+Interface: GigabitEthernet0/0/1,  Port ID (outgoing port): GigabitEthernet0/0/1
+Holdtime : 160 sec
+
+Version :
+Cisco IOS Software [Fuji], ISR Software (X86_64_LINUX_IOSD-UNIVERSALK9-M), Version 16.9.4, RELEASE SOFTWARE (fc2)
+
+advertisement version: 2
+Duplex: full
+Management address(es): 
+  IP address: 192.158.60.1
+
+-------------------------
+Device ID: SWC
+Entry address(es): 
+  IP address: 10.189.10.2
+Platform: cisco WS-C3850-24T,  Capabilities: Router Switch IGMP 
+Interface: GigabitEthernet0/0/2,  Port ID (outgoing port): GigabitEthernet1/0/2
+Holdtime : 133 sec
+
+Version :
+Cisco IOS Software [Denali], Catalyst L3 Switch Software (CAT3K_CAA-UNIVERSALK9-M), Version 16.3.7, RELEASE SOFTWARE (fc3)
+
+advertisement version: 2
+Duplex: full
+Management address(es): 
+  IP address: 10.189.10.2
+
+Total cdp entries displayed : 3

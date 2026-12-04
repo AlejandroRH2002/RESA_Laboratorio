@@ -1,0 +1,33 @@
+-------------------------
+Device ID: PERIFERICO.uady.mx
+Entry address(es): 
+  IP address: 10.59.20.1
+Platform: Cisco ISR4451-X/K9,  Capabilities: Router Switch IGMP 
+Interface: GigabitEthernet1/0/1,  Port ID (outgoing port): GigabitEthernet0/0/2
+Holdtime : 171 sec
+
+Version :
+Cisco IOS Software [Fuji], ISR Software (X86_64_LINUX_IOSD-UNIVERSALK9-M), Version 16.9.4, RELEASE SOFTWARE (fc2)
+
+advertisement version: 2
+Duplex: full
+Management address(es): 
+  IP address: 10.59.20.1
+
+-------------------------
+Device ID: UADY-CENTRO.uady.mx
+Entry address(es): 
+  IP address: 10.189.10.1
+Platform: Cisco ISR4451-X/K9,  Capabilities: Router Switch IGMP 
+Interface: GigabitEthernet1/0/2,  Port ID (outgoing port): GigabitEthernet0/0/2
+Holdtime : 165 sec
+
+Version :
+Cisco IOS Software [Fuji], ISR Software (X86_64_LINUX_IOSD-UNIVERSALK9-M), Version 16.9.4, RELEASE SOFTWARE (fc2)
+
+advertisement version: 2
+Duplex: full
+Management address(es): 
+  IP address: 10.189.10.1
+
+Total cdp entries displayed : 2

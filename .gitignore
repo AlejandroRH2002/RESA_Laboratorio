@@ -27,3 +27,9 @@ dist/
 backups/
 test-results/
 playwright-report/
+.env
+venv/
+__pycache__/
+*.db
+network-configs/
+laboratorio/Monitor/mocks/real/

@@ -1,0 +1,146 @@
+{
+ "1.1.1.1/32": [
+  {
+   "prefix": "1.1.1.1/32",
+   "protocol": "ospf",
+   "selected": true,
+   "distance": 110,
+   "metric": 11,
+   "nexthops": [
+    {
+     "ip": "10.1.1.2",
+     "interfaceName": "vtnet1",
+     "active": true
+    }
+   ]
+  }
+ ],
+ "2.2.2.2/32": [
+  {
+   "prefix": "2.2.2.2/32",
+   "protocol": "ospf",
+   "selected": true,
+   "distance": 110,
+   "metric": 21,
+   "nexthops": [
+    {
+     "ip": "10.1.1.2",
+     "interfaceName": "vtnet1",
+     "active": true
+    }
+   ]
+  }
+ ],
+ "3.3.3.3/32": [
+  {
+   "prefix": "3.3.3.3/32",
+   "protocol": "ospf",
+   "selected": true,
+   "distance": 110,
+   "metric": 111,
+   "nexthops": [
+    {
+     "ip": "10.1.1.2",
+     "interfaceName": "vtnet1",
+     "active": true
+    }
+   ]
+  }
+ ],
+ "10.1.1.0/30": [
+  {
+   "prefix": "10.1.1.0/30",
+   "protocol": "ospf",
+   "selected": false,
+   "distance": 110,
+   "metric": 10,
+   "nexthops": [
+    {
+     "directlyConnected": true,
+     "interfaceName": "vtnet1",
+     "active": true
+    }
+   ]
+  }
+ ],
+ "10.20.1.0/24": [
+  {
+   "prefix": "10.20.1.0/24",
+   "protocol": "ospf",
+   "selected": true,
+   "distance": 110,
+   "metric": 111,
+   "nexthops": [
+    {
+     "ip": "10.1.1.2",
+     "interfaceName": "vtnet1",
+     "active": true
+    }
+   ]
+  }
+ ],
+ "10.20.23.0/24": [
+  {
+   "prefix": "10.20.23.0/24",
+   "protocol": "ospf",
+   "selected": true,
+   "distance": 110,
+   "metric": 111,
+   "nexthops": [
+    {
+     "ip": "10.1.1.2",
+     "interfaceName": "vtnet1",
+     "active": true
+    }
+   ]
+  }
+ ],
+ "10.59.20.0/30": [
+  {
+   "prefix": "10.59.20.0/30",
+   "protocol": "ospf",
+   "selected": true,
+   "distance": 110,
+   "metric": 110,
+   "nexthops": [
+    {
+     "ip": "10.1.1.2",
+     "interfaceName": "vtnet1",
+     "active": true
+    }
+   ]
+  }
+ ],
+ "10.189.10.0/30": [
+  {
+   "prefix": "10.189.10.0/30",
+   "protocol": "ospf",
+   "selected": true,
+   "distance": 110,
+   "metric": 120,
+   "nexthops": [
+    {
+     "ip": "10.1.1.2",
+     "interfaceName": "vtnet1",
+     "active": true
+    }
+   ]
+  }
+ ],
+ "192.158.60.0/30": [
+  {
+   "prefix": "192.158.60.0/30",
+   "protocol": "ospf",
+   "selected": true,
+   "distance": 110,
+   "metric": 20,
+   "nexthops": [
+    {
+     "ip": "10.1.1.2",
+     "interfaceName": "vtnet1",
+     "active": true
+    }
+   ]
+  }
+ ]
+}

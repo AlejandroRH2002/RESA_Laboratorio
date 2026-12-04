@@ -1,0 +1,28 @@
+# Inventario de equipos de la sede Mérida.
+# IMPORTANTE: las IPs son de ejemplo. Cámbienlas por las IPs reales de gestión
+# (de preferencia las loopbacks) cuando estén en el laboratorio.
+equipos:
+  - nombre: PERIFERICO
+    ip: 1.1.1.1
+    tipo: cisco_ios
+    router_id: 1.1.1.1
+  - nombre: UADY-CENTRO
+    ip: 2.2.2.2
+    tipo: cisco_ios
+    router_id: 2.2.2.2
+  - nombre: SWC
+    ip: 3.3.3.3
+    tipo: cisco_ios
+    router_id: 3.3.3.3
+  - nombre: OPNSense-MERIDA
+    ip: 10.1.1.1
+    tipo: opnsense
+    router_id: 4.4.4.4
+
+# Velocidad real de los enlaces que no se puede deducir del nombre de la
+# interfaz (por ejemplo, puertos Gigabit configurados a 100 Mbps).
+velocidades:
+  "PERIFERICO:GigabitEthernet0/0/2": 100 Mbps
+  "UADY-CENTRO:GigabitEthernet0/0/2": 100 Mbps
+  "SWC:GigabitEthernet1/0/1": 100 Mbps
+  "SWC:GigabitEthernet1/0/2": 100 Mbps

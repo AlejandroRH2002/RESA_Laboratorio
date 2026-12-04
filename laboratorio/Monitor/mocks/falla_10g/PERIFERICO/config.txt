@@ -1,0 +1,60 @@
+Building configuration...
+
+Current configuration : 1845 bytes
+!
+! Last configuration change at 10:15:00 CST Wed Dec 2 2026 by admin
+!
+version 16.9
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+hostname PERIFERICO
+!
+ip domain name uady.mx
+!
+username admin privilege 15 secret 9 $9$EJEMPLO$NoEsUnaClaveReal
+!
+interface Loopback0
+ ip address 1.1.1.1 255.255.255.255
+!
+interface GigabitEthernet0/0/0
+ description Hacia OPNSense-MERIDA
+ ip address 10.1.1.2 255.255.255.252
+!
+interface GigabitEthernet0/0/1
+ description Respaldo 1G hacia UADY-CENTRO
+ ip address 192.158.60.1 255.255.255.252
+ ip ospf network point-to-point
+!
+interface GigabitEthernet0/0/2
+ description Hacia SWC
+ ip address 10.59.20.1 255.255.255.252
+ speed 100
+!
+interface GigabitEthernet0/0/3
+ no ip address
+ shutdown
+!
+interface TenGigabitEthernet0/1/0
+ description Principal 10G hacia UADY-CENTRO
+ ip address 10.10.12.1 255.255.255.252
+ ip ospf network point-to-point
+ shutdown
+!
+router ospf 1
+ router-id 1.1.1.1
+ auto-cost reference-bandwidth 10000
+ network 1.1.1.1 0.0.0.0 area 0
+ network 10.1.1.0 0.0.0.3 area 0
+ network 10.10.12.0 0.0.0.3 area 0
+ network 10.59.20.0 0.0.0.3 area 0
+ network 192.158.60.0 0.0.0.3 area 0
+!
+logging host 10.20.23.6
+!
+line vty 0 4
+ login local
+ transport input ssh
+!
+ntp clock-period 17179869
+end

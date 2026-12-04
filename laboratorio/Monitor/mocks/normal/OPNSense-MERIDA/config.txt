@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<opnsense>
+  <system>
+    <hostname>OPNSense-MERIDA</hostname>
+    <domain>uady.mx</domain>
+  </system>
+  <interfaces>
+    <wan>
+      <if>vtnet0</if>
+      <descr>Internet</descr>
+      <ipaddr>dhcp</ipaddr>
+    </wan>
+    <lan>
+      <if>vtnet1</if>
+      <descr>Hacia PERIFERICO</descr>
+      <ipaddr>10.1.1.1</ipaddr>
+      <subnet>30</subnet>
+    </lan>
+  </interfaces>
+  <revision>
+    <time>1764603600.1234</time>
+    <description>/system_advanced_admin.php made changes</description>
+  </revision>
+</opnsense>

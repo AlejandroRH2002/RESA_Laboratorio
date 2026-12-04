@@ -1,0 +1,7 @@
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0/0   10.1.1.2        YES manual up                    up      
+GigabitEthernet0/0/1   192.158.60.1    YES manual up                    up      
+GigabitEthernet0/0/2   10.59.20.1      YES manual up                    up      
+GigabitEthernet0/0/3   unassigned      YES unset  administratively down down    
+TenGigabitEthernet0/1/0 10.10.12.1     YES manual administratively down down    
+Loopback0              1.1.1.1         YES manual up                    up      
