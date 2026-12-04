@@ -1,0 +1,9 @@
+apiVersion: 1
+providers:
+  - name: OSPF
+    type: file
+    orgId: 1
+    allowUiUpdates: false
+    updateIntervalSeconds: 30
+    options:
+      path: /etc/grafana/dashboards

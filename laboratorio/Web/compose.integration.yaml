@@ -1,0 +1,9 @@
+name: ospf-web-integration
+services:
+  grafana:
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3001}:3000"
+    environment:
+      OSPF_API_URL: ${MONITOR_URL:-http://192.168.249.146:8000}
+      OSPF_AUTH_HEADER: ${MONITOR_AUTH_HEADER:-X-API-Key}
+      OSPF_AUTH_VALUE: ${MONITOR_AUTH_VALUE:?Configura MONITOR_AUTH_VALUE}

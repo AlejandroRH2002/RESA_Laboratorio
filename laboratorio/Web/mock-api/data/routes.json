@@ -1,0 +1,46 @@
+{
+  "simulated": true,
+  "collected_at": "2026-12-02T12:00:00Z",
+  "routes": [
+    {
+      "device": "periferico",
+      "destination": "10.2.0.0/24",
+      "next_hop": "10.10.12.2",
+      "interface": "sim-main",
+      "cost": 10,
+      "protocol": "OSPF",
+      "status": "ACTIVE",
+      "link_id": "principal"
+    },
+    {
+      "device": "periferico",
+      "destination": "10.2.0.0/24",
+      "next_hop": "192.158.60.1",
+      "interface": "sim-backup",
+      "cost": 100,
+      "protocol": "OSPF",
+      "status": "STANDBY",
+      "link_id": "respaldo"
+    },
+    {
+      "device": "uady",
+      "destination": "10.1.0.0/24",
+      "next_hop": "10.10.12.1",
+      "interface": "sim-main",
+      "cost": 10,
+      "protocol": "OSPF",
+      "status": "ACTIVE",
+      "link_id": "principal"
+    },
+    {
+      "device": "uady",
+      "destination": "10.1.0.0/24",
+      "next_hop": "192.158.60.2",
+      "interface": "sim-backup",
+      "cost": 100,
+      "protocol": "OSPF",
+      "status": "STANDBY",
+      "link_id": "respaldo"
+    }
+  ]
+}

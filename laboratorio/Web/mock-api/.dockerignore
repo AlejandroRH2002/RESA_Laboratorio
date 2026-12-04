@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!requirements.txt
+!main.py
+!models.py
+!simulator.py
+!data/
+!data/**

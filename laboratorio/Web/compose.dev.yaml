@@ -1,0 +1,29 @@
+name: ospf-web-dev
+services:
+  grafana:
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3000}:3000"
+    environment:
+      OSPF_API_URL: http://mock-api:8000
+      OSPF_AUTH_HEADER: X-API-Key
+      OSPF_AUTH_VALUE: ${MOCK_API_KEY:?Configura MOCK_API_KEY}
+    depends_on:
+      mock-api:
+        condition: service_healthy
+  mock-api:
+    build: ./mock-api
+    restart: unless-stopped
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: '3'
+    environment:
+      MOCK_API_KEY: ${MOCK_API_KEY:?Configura MOCK_API_KEY}
+    ports:
+      - "127.0.0.1:${MOCK_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 10

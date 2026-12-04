@@ -1,0 +1,17 @@
+apiVersion: 1
+datasources:
+  - name: Monitor OSPF
+    uid: monitor-ospf
+    type: yesoreyeram-infinity-datasource
+    access: proxy
+    url: $OSPF_API_URL
+    isDefault: true
+    editable: false
+    jsonData:
+      allowedHosts:
+        - $OSPF_API_URL
+      httpHeaderName1: $OSPF_AUTH_HEADER
+      customHealthCheckEnabled: true
+      customHealthCheckUrl: $OSPF_API_URL/api/v1/topology
+    secureJsonData:
+      httpHeaderValue1: $OSPF_AUTH_VALUE

@@ -1,0 +1,25 @@
+{
+  "type": "panel",
+  "name": "OSPF Network",
+  "id": "ospf-network-panel",
+  "info": {
+    "author": {
+      "name": "Proyecto OSPF"
+    },
+    "description": "Vista operativa del Monitor OSPF",
+    "version": "1.0.1",
+    "updated": "2026-12-02",
+    "keywords": [
+      "ospf",
+      "topology"
+    ],
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    }
+  },
+  "dependencies": {
+    "grafanaDependency": ">=13.2.2",
+    "plugins": []
+  }
+}

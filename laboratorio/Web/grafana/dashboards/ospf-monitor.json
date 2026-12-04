@@ -1,0 +1,132 @@
+{
+  "uid": "ospf-monitor",
+  "title": "OSPF Network Monitor",
+  "tags": [
+    "OSPF",
+    "NOC"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 41,
+  "editable": false,
+  "refresh": "10s",
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "10s",
+      "30s",
+      "1m",
+      "5m"
+    ]
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "dispositivo",
+        "type": "textbox",
+        "hide": 2,
+        "query": "",
+        "current": {
+          "text": "",
+          "value": ""
+        },
+        "skipUrlSync": false
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "ospf-network-panel",
+      "transparent": true,
+      "title": "",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 48
+      },
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "monitor-ospf"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "type": "json",
+          "source": "url",
+          "parser": "jq-backend",
+          "format": "table",
+          "url": "/api/v1/topology",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "[{payload: tojson}]",
+          "columns": [
+            {
+              "selector": "payload",
+              "text": "payload",
+              "type": "string"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "monitor-ospf"
+          }
+        },
+        {
+          "refId": "B",
+          "type": "json",
+          "source": "url",
+          "parser": "jq-backend",
+          "format": "table",
+          "url": "/api/v1/routes",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "[{payload: tojson}]",
+          "columns": [
+            {
+              "selector": "payload",
+              "text": "payload",
+              "type": "string"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "monitor-ospf"
+          }
+        },
+        {
+          "refId": "C",
+          "type": "json",
+          "source": "url",
+          "parser": "jq-backend",
+          "format": "table",
+          "url": "/api/v1/events",
+          "url_options": {
+            "method": "GET",
+            "data": ""
+          },
+          "root_selector": "[{payload: tojson}]",
+          "columns": [
+            {
+              "selector": "payload",
+              "text": "payload",
+              "type": "string"
+            }
+          ],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "monitor-ospf"
+          }
+        }
+      ],
+      "options": {}
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "simulated": true,
+  "collected_at": "2026-12-02T12:00:00Z",
+  "nodes": [
+    {
+      "id": "merida",
+      "name": "OPNSense-MERIDA",
+      "type": "Firewall"
+    },
+    {
+      "id": "periferico",
+      "name": "PERIFERICO",
+      "type": "Router"
+    },
+    {
+      "id": "uady",
+      "name": "UADY-CENTRO",
+      "type": "Router"
+    },
+    {
+      "id": "swc",
+      "name": "SWC",
+      "type": "Switch"
+    }
+  ],
+  "links": [
+    {
+      "id": "principal",
+      "source": "periferico",
+      "target": "uady",
+      "bandwidth_mbps": 10000,
+      "subnet": "10.10.12.0/30",
+      "source_interface": null,
+      "target_interface": null,
+      "status": "UP",
+      "last_change": null,
+      "recent_change": false
+    },
+    {
+      "id": "respaldo",
+      "source": "periferico",
+      "target": "uady",
+      "bandwidth_mbps": 1000,
+      "subnet": "192.158.60.0/30",
+      "source_interface": null,
+      "target_interface": null,
+      "status": "UP",
+      "last_change": null,
+      "recent_change": false
+    },
+    {
+      "id": "periferico-swc",
+      "source": "periferico",
+      "target": "swc",
+      "bandwidth_mbps": 100,
+      "subnet": "10.10.100.0/24",
+      "source_interface": null,
+      "target_interface": null,
+      "status": "UP",
+      "last_change": null,
+      "recent_change": false
+    },
+    {
+      "id": "uady-swc",
+      "source": "uady",
+      "target": "swc",
+      "bandwidth_mbps": 100,
+      "subnet": "10.20.100.0/24",
+      "source_interface": null,
+      "target_interface": null,
+      "status": "UP",
+      "last_change": null,
+      "recent_change": false
+    },
+    {
+      "id": "edge",
+      "source": "merida",
+      "target": "periferico",
+      "bandwidth_mbps": 1000,
+      "subnet": "172.148.10.0/30",
+      "source_interface": null,
+      "target_interface": null,
+      "status": "UP",
+      "last_change": null,
+      "recent_change": false
+    }
+  ]
+}

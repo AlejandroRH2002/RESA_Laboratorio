@@ -1,0 +1,11 @@
+name: ospf-web-prod
+services:
+  grafana:
+    ports:
+      - "${GRAFANA_BIND:-0.0.0.0}:${GRAFANA_PORT:-3000}:3000"
+    environment:
+      OSPF_API_URL: ${MONITOR_URL:-http://10.10.23.162:8000}
+      OSPF_AUTH_HEADER: ${MONITOR_AUTH_HEADER:-X-API-Key}
+      OSPF_AUTH_VALUE: ${MONITOR_AUTH_VALUE:?Configura MONITOR_AUTH_VALUE}
+      GF_SERVER_ROOT_URL: ${GRAFANA_ROOT_URL:-http://10.10.20.161:3000/}
+      GF_SECURITY_COOKIE_SECURE: ${GRAFANA_COOKIE_SECURE:-false}

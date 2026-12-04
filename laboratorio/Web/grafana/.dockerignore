@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!panel/
+!panel/**
+!provisioning/
+!provisioning/**
+!dashboards/
+!dashboards/**
