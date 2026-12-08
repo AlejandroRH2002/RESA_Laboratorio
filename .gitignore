@@ -33,3 +33,9 @@ __pycache__/
 *.db
 network-configs/
 laboratorio/Monitor/mocks/real/
+.env
+venv/
+__pycache__/
+*.db
+network-configs/
+laboratorio/Monitor/mocks/real/
