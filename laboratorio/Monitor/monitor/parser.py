@@ -23,7 +23,50 @@ from .fuentes import COMANDOS_CISCO
 def _textfsm(clave, texto):
     if not texto or not texto.strip():
         return []
-    return parse_output(platform="cisco_ios", command=COMANDOS_CISCO[clave], data=texto)
+
+    comando = COMANDOS_CISCO[clave]
+
+    try:
+        filas = parse_output(
+            platform="cisco_ios",
+            command=comando,
+            data=texto
+        )
+    except Exception as e:
+        if clave != "rutas" or "No template found" not in str(e):
+            raise
+
+        filas = parse_output(
+            platform="cisco_ios",
+            command="show ip route",
+            data=texto
+        )
+
+    equivalencias = {
+        "interfaces": {
+            "interface": "intf",
+            "ip_address": "ipaddr"
+        },
+        "ospf": {
+            "ip_address": "address"
+        },
+        "rutas": {
+            "prefix_length": "mask"
+        },
+        "cdp": {
+            "neighbor_name": "destination_host",
+            "local_interface": "local_port",
+            "neighbor_interface": "remote_port",
+            "mgmt_address": "management_ip"
+        }
+    }
+
+    for fila in filas:
+        for actual, anterior in equivalencias.get(clave, {}).items():
+            if actual not in fila and anterior in fila:
+                fila[actual] = fila[anterior]
+
+    return filas
 
 
 def _estado_interfaz(status, proto):
