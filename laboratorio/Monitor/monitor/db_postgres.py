@@ -130,7 +130,9 @@ class Postgres:
             sin_permiso = _sql(con, """
                 SELECT c.relname FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
                 WHERE n.nspname='ospf' AND c.relkind='S'
-                  AND NOT has_sequence_privilege(c.oid, 'USAGE')
+                  AND CASE WHEN c.relkind = 'S'
+                           THEN NOT has_sequence_privilege(c.oid, 'USAGE')
+                           ELSE false END
             """).scalars().all()
             if sin_permiso:
                 raise RuntimeError("Falta USAGE en secuencias de ospf")
