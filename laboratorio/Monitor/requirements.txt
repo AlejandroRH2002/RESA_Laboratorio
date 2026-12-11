@@ -6,3 +6,4 @@ pyyaml>=6.0
 requests>=2.31
 netmiko>=4.3
 ntc-templates>=4.0
+psycopg2-binary>=2.9.11
