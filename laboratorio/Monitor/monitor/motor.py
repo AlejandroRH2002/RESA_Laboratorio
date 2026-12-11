@@ -2,6 +2,10 @@
 import logging
 import threading
 import time
+import json
+import xml.etree.ElementTree as ET
+from copy import deepcopy
+from datetime import datetime
 from concurrent.futures import ThreadPoolExecutor
 
 import requests
@@ -9,7 +13,7 @@ import requests
 from . import config, db
 from .consola import banner, c, linea_evento, ordenar
 from .estado import Estado
-from .fuentes import crear_fuente
+from .fuentes import crear_fuente, COMANDOS_CISCO, COMANDOS_OPNSENSE
 from .parser import parsear
 from .respaldos import Respaldos
 
@@ -26,32 +30,77 @@ class Motor:
         self.hilo = None
         self.cargado_de_bd = False
         self.numero_ciclo = 0
+        self.eventos_config_pendientes = []
 
     def _leer(self, equipo):
         try:
-            return equipo["nombre"], parsear(equipo, self.fuente.leer_todo(equipo))
+            salidas = self.fuente.leer_todo(equipo)
+            if db.ES_POSTGRES:
+                self._validar_salidas(equipo, salidas)
+            datos = parsear(equipo, salidas)
+            if db.ES_POSTGRES and equipo["tipo"] != "opnsense" and not datos["interfaces"]:
+                raise ValueError("No se pudo interpretar ninguna interfaz Cisco")
+            return equipo["nombre"], datos
         except Exception as e:  # equipo caído, SSH rechazado, salida rara...
             log.warning("No se pudo leer %s: %s", equipo["nombre"], str(e).splitlines()[0])
             return equipo["nombre"], e
 
+    @staticmethod
+    def _validar_salidas(equipo, salidas):
+        # La fuente actual obtiene todo o falla. Una salida rechazada no debe
+        # guardarse como snapshot exitoso vacío.
+        opnsense = equipo["tipo"] == "opnsense"
+        esperadas = COMANDOS_OPNSENSE if opnsense else COMANDOS_CISCO
+        for clave in esperadas:
+            if clave not in salidas or not isinstance(salidas[clave], str):
+                raise ValueError(f"Falta salida de {clave}")
+            salida = salidas[clave].strip().lower()
+            if any(linea.strip().startswith(("% invalid input", "% incomplete command",
+                    "% ambiguous command", "% authorization failed", "permission denied",
+                    "command not found", "sudo:")) for linea in salida.splitlines()):
+                raise ValueError(f"Comando rechazado: {clave}")
+        if not salidas["config"].strip():
+            raise ValueError("Configuración vacía")
+        if opnsense:
+            for clave in ("ospf", "rutas"):
+                if not isinstance(json.loads(salidas[clave]), dict):
+                    raise ValueError(f"JSON inesperado: {clave}")
+            ET.fromstring(salidas["config"])
+
     def ciclo(self):
         inicio = time.monotonic()
+        inicio_bd = datetime.now().astimezone()
         primera_vez = self.estado.ultimo_ciclo is None and not self.cargado_de_bd
 
         # Los equipos se leen en paralelo para que el ciclo dure lo del equipo más lento.
         with ThreadPoolExecutor(max_workers=len(config.EQUIPOS)) as ex:
             lecturas = dict(ex.map(self._leer, config.EQUIPOS))
 
-        eventos = self.estado.procesar(lecturas)
-        for equipo in config.EQUIPOS:
-            datos = lecturas.get(equipo["nombre"])
-            if isinstance(datos, dict) and datos.get("config"):
-                ev = self.respaldos.revisar(equipo["nombre"], equipo["tipo"], datos["config"])
-                if ev:
-                    eventos.append(ev)
+        previo = deepcopy(self.estado) if db.ES_POSTGRES else None
+        try:
+            eventos = self.estado.procesar(lecturas)
+            for equipo in config.EQUIPOS:
+                datos = lecturas.get(equipo["nombre"])
+                if isinstance(datos, dict) and datos.get("config"):
+                    ev = self.respaldos.revisar(equipo["nombre"], equipo["tipo"], datos["config"])
+                    if ev:
+                        # No publicar líneas de configuración real en la API o el Bot.
+                        if config.MODO == "ssh":
+                            ev["detalle"] = ev["detalle"].split("Cambios:", 1)[0].rstrip(". ")
+                        if db.ES_POSTGRES:
+                            self.eventos_config_pendientes.append(ev)
+                        else:
+                            eventos.append(ev)
+            if db.ES_POSTGRES:
+                eventos.extend(self.eventos_config_pendientes)
 
-        db.guardar_eventos(eventos)
-        db.sincronizar(self.estado, eventos, todo=primera_vez)
+            db.guardar_ciclo(self.estado, lecturas, eventos, inicio_bd,
+                             datetime.now().astimezone(), todo=primera_vez)
+        except Exception:
+            if previo is not None:
+                self.estado = previo
+            raise
+        self.eventos_config_pendientes.clear()
         if eventos:
             self._webhook(eventos)
 
