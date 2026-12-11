@@ -144,6 +144,14 @@ class Motor:
             self.detener.wait(max(1.0, config.INTERVALO - self.duracion))
 
     def iniciar(self):
+        if db.ES_POSTGRES and config.MODO == "ssh":
+            if not config.env("EQUIPOS_FILE") or config.INVENTARIO.resolve() == (config.BASE / "equipos.yaml").resolve():
+                raise RuntimeError("Configura EQUIPOS_FILE con un inventario real verificado")
+            if any(e["ip"] in {"1.1.1.1","2.2.2.2","3.3.3.3","10.1.1.1"} for e in config.EQUIPOS):
+                raise RuntimeError("El inventario contiene IP de ejemplo")
+            if any(not e.get("usuario",config.SSH_USUARIO) or not e.get("clave",config.SSH_CLAVE)
+                   for e in config.EQUIPOS):
+                raise RuntimeError("Faltan credenciales SSH autorizadas")
         db.crear_tablas()
         self.cargado_de_bd = self.estado.cargar(db.cargar_estado())
         modo = config.MODO
