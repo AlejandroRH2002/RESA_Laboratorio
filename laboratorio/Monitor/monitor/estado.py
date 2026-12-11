@@ -61,7 +61,14 @@ class Estado:
             eq["estado"] = d["estado"] or "DESCONOCIDO"
             eq["fallos"] = FALLOS_PARA_CAIDO if eq["estado"] == "DOWN" else 0
             eq["ultimo_contacto"] = d["ultimo_contacto"]
-            eq["datos"] = {"interfaces": {}, "ospf": {}, "rutas": {}, "cdp": [], "subredes": {}, "config": None}
+            eq["datos"] = ({"interfaces": {}, "ospf": {}, "rutas": {}, "cdp": [], "subredes": {}, "config": None}
+                           if d.get("tiene_datos", True) else None)
+        for i in guardado.get("interfaces", []):
+            eq = self.equipos.get(i["equipo"])
+            if eq and eq["datos"] is not None:
+                eq["datos"]["interfaces"][i["interfaz"]] = {"ip": i["ip"], "estado": i["estado"]}
+                if i.get("subred"):
+                    eq["datos"]["subredes"][i["interfaz"]] = i["subred"]
         for v in guardado["ospf"]:
             eq = self.equipos.get(v["equipo"])
             if eq and eq["datos"] is not None:
@@ -80,6 +87,11 @@ class Estado:
             self.enlaces[l["subred"]] = {k: l[k] for k in ("subred", "origen", "intf_origen", "destino", "intf_destino",
                                                             "ancho_banda", "estado", "descubierto_por")}
             self.enlaces[l["subred"]]["desde"] = l["actualizado"]
+            if "interfaces" in guardado:
+                for nombre, intf in ((l["origen"], l["intf_origen"]), (l["destino"], l["intf_destino"])):
+                    eq = self.equipos.get(nombre)
+                    if eq and eq["datos"] is not None:
+                        eq["datos"]["subredes"].setdefault(intf, l["subred"])
         self.enlaces_listos = bool(self.enlaces)
         return True
 

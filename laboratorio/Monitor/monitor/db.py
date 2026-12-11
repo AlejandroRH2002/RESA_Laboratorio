@@ -162,3 +162,23 @@ def consultar_eventos(desde=None, hasta=None, equipo=None, tipo=None, severidad=
     q = q.order_by(events_log.c.id.asc() if orden == "asc" else events_log.c.id.desc()).limit(limite)
     with engine.connect() as con:
         return [dict(f._mapping) for f in con.execute(q)]
+
+
+# El backend legado sigue intacto para SQLite y MariaDB.
+ES_POSTGRES = engine.dialect.name == "postgresql"
+
+if ES_POSTGRES:
+    from .db_postgres import Postgres
+
+    _postgres = Postgres(engine)
+    crear_tablas = _postgres.crear_tablas
+    cargar_estado = _postgres.cargar_estado
+    consultar_eventos = _postgres.consultar_eventos
+
+
+def guardar_ciclo(estado, lecturas, eventos, inicio, fin, todo=False):
+    if ES_POSTGRES:
+        return _postgres.guardar_ciclo(estado, lecturas, eventos, inicio, fin)
+    guardar_eventos(eventos)
+    sincronizar(estado, eventos, todo=todo)
+    return eventos
