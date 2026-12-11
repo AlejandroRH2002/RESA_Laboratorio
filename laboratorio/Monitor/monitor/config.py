@@ -38,7 +38,8 @@ BOT_WEBHOOK_URL = env("BOT_WEBHOOK_URL")
 BOT_WEBHOOK_KEY = env("BOT_WEBHOOK_KEY")
 MOCKS_DIR = BASE / "mocks"
 
-_inventario = yaml.safe_load((BASE / "equipos.yaml").read_text(encoding="utf-8"))
+INVENTARIO = BASE / env("EQUIPOS_FILE", "equipos.yaml")
+_inventario = yaml.safe_load(INVENTARIO.read_text(encoding="utf-8"))
 EQUIPOS = _inventario["equipos"]
 VELOCIDADES = _inventario.get("velocidades") or {}
 RID_A_NOMBRE = {e["router_id"]: e["nombre"] for e in EQUIPOS if e.get("router_id")}
