@@ -413,6 +413,6 @@ class Postgres:
                 FROM ospf.events_log e LEFT JOIN ospf.devices d USING(device_id)
             """+where+" ORDER BY e.event_id "+direccion+" LIMIT :limite",**params).mappings()
             inversa={v:k for k,v in SEVERIDADES.items()}
-            return [{**dict(f),"fecha":_local(f["fecha"]),
+            return [{**{k: v for k, v in f.items() if k != "severity"},"fecha":_local(f["fecha"]),
                      "severidad":inversa.get(f["severity"],"CRITICAL" if f["severity"]<=3 else "WARNING" if f["severity"]<=5 else "INFO")}
                     for f in filas]
